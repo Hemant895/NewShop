@@ -1,0 +1,56 @@
+<div class="container">
+    <form [formGroup]="productForm" (ngSubmit)="onSubmit()">
+        <div class="form-group">
+            <label for="name">Product Name</label>
+            <input type="text" class="form-control" id="name" formControlName="name">
+            <div *ngIf="productForm.get('name')?.invalid && productForm.get('name')?.touched">
+                <small class="text-danger">Product Name is required</small>
+            </div>
+        </div>
+        <div class="form-group">
+            <label for="price">Department</label>
+            <input type="text" class="form-control" id="price" formControlName="Department">
+            <div *ngIf="productForm.get('Department')?.invalid && productForm.get('Department')?.touched">
+                <small class="text-danger">Department is required</small>
+            </div>
+        </div>
+        <div class="form-group">
+            <label for="description">Category</label>
+            <input type="text" class="form-control" id="description" formControlName="Category">
+            <div *ngIf="productForm.get('Category')?.invalid && productForm.get('Category')?.touched">
+                <small class="text-danger">Category is required</small>
+            </div>
+        </div>
+        <div class="form-group">
+            <label for="description">Price</label>
+            <input type="number" class="form-control" id="description" formControlName="Price">
+            <div *ngIf="productForm.get('Price')?.invalid && productForm.get('Price')?.touched">
+                <small class="text-danger">Price is required</small>
+            </div>
+        </div>
+        <div class="form-group">
+            <label for="description">Quantity</label>
+            <input type="text" class="form-control" id="description" formControlName="Quantity">
+            <div *ngIf="productForm.get('Quantity')?.invalid && productForm.get('Quantity')?.touched">
+                <small class="text-danger">Quantity is required</small>
+            </div>
+        </div>
+        <div class="form-group">
+            <label for="description">Date Added</label>
+            <input type="date" class="form-control" id="description" formControlName="Date">
+            <div *ngIf="productForm.get('Date')?.invalid && productForm.get('Date')?.touched">
+                <small class="text-danger">Date is required</small>
+            </div>
+        </div>
+        <div class="form-group">
+            <label for="description">Description</label>
+            <input type="text" class="form-control" id="description" formControlName="Category">
+            <div *ngIf="productForm.get('Category')?.invalid && productForm.get('Category')?.touched">
+                <small class="text-danger">Category is required</small>
+            </div>
+        </div>
+
+        <button type="submit" class="btn btn-primary" [disabled]="productForm.invalid">Add Product</button>
+
+    </form>
+</div>

@@ -1,0 +1,45 @@
+<h1><small>Product List</small></h1>
+<button class="btn btn-primary" routerLink="/dashboard/add">Add Product</button>
+<button class="btn btn-primary" (click)="logout()">Logout</button>
+<div>
+    <input type="text" placeholder="Search" [(ngModel)]="searchQuery">
+    <button class="btn btn-primary" (click)="search()">Search</button>
+</div>
+
+<table class="table">
+
+    <thead>
+        <tr>
+            <th>Product Name</th>
+            <th>Department</th>
+            <th>Category</th>
+            <th>Quantity</th>
+            <th>Price</th>
+            <th>Date Added</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+
+        <tr *ngFor="let product of products">
+
+            <td>{{product.name}}</td>
+            <td>{{product.Department}}</td>
+            <td>{{product.Category}}</td>
+            <td>{{product.Quantity}}</td>
+            <td>{{product.Price}}</td>
+            <td>{{product.Date}}</td>
+            <td>
+                <button class="btn btn-primary" routerLink="/dashboard/edit/{{product.id}}">Edit</button>
+                <button class="btn btn-danger" (click)="deleteproduct(product.id)">Delete</button>
+            </td>
+        </tr>
+        <tr *ngIf="products.length == 0">
+            <td colspan="7">No products found</td>
+        </tr>
+    </tbody>
+</table>
+<div>
+    <button class="btn btn-primary" (click)="previousPage()">Previous</button>
+    <button class="btn btn-primary" (click)="nextPage()">Next</button>
+</div>
